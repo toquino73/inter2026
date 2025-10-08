@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>INTER 2026 – International Network on Timber Engineering Research</title>
+  <meta name="description" content="INTER 2026 at NMBU, Ås (Norway) • 24–27 August 2026 • Standardization, Innovation & Sustainability in Timber Structures" />
+  <style>
+    :root{
+      --green:#0b7a5a; /* NMBU-like primary */
+      --green-700:#085a42;
+      --sand:#f4efe9;  /* light wood-like background */
+      --stone:#e9ecef;
+      --ink:#1c1c1c;
+      --muted:#6b7280;
+      --max:1150px;
+    }
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji"; color:var(--ink); background:#fff; line-height:1.5}
+    a{color:var(--green)}
+    /* Header / Nav */
+    .topbar{position:sticky; top:0; z-index:1000; background:rgba(255,255,255,.9); backdrop-filter:saturate(120%) blur(8px); border-bottom:1px solid #ddd}
+    .container{max-width:var(--max); margin:0 auto; padding:0 1rem}
+    .nav{display:flex; align-items:center; justify-content:space-between; height:64px}
+    .brand{display:flex; align-items:center; gap:.75rem; font-weight:700}
+    .brand .dot{width:12px; height:12px; background:var(--green); display:inline-block; border-radius:2px}
+    .links{display:flex; gap:1rem; flex-wrap:wrap}
+    .links a{font-weight:600; text-decoration:none; color:#111; padding:.25rem .5rem; border-radius:.5rem}
+    .links a:hover, .links a:focus{background:var(--sand)}
+    .cta{display:inline-block; background:var(--green); color:#fff; padding:.5rem .85rem; border-radius:.6rem; text-decoration:none; font-weight:700}
+    .cta:hover{background:var(--green-700)}
+
+    /* Mobile nav */
+    .menu-btn{display:none; border:1px solid #ccc; background:#fff; border-radius:.5rem; padding:.4rem .6rem}
+    @media (max-width: 860px){
+      .links{display:none}
+      .menu-btn{display:block}
+      .mobile{position:fixed; inset:64px 0 0 0; background:#fff; border-top:1px solid #eee; padding:1rem; display:none}
+      .mobile.open{display:block}
+      .mobile a{display:block; padding:.75rem 0; color:#111; text-decoration:none; border-bottom:1px solid #f1f1f1}
+      .mobile .cta{margin-top:1rem}
+    }
+
+    /* Sections */
+    section{padding:4rem 0}
+    .hero{padding:6rem 0 5rem; background:linear-gradient(180deg, var(--sand), #fff)}
+    .hero h1{font-size:clamp(1.8rem, 4.5vw, 3.2rem); line-height:1.1; margin:.25rem 0}
+    .kicker{color:var(--green); font-weight:800; letter-spacing:.08em; text-transform:uppercase; font-size:.85rem}
+    .sub{max-width:900px; color:#343a40}
+    .meta{display:flex; gap:1.5rem; flex-wrap:wrap; margin:1rem 0 2rem}
+    .meta span{display:inline-flex; align-items:center; gap:.5rem; background:#fff; border:1px solid #e5e7eb; padding:.5rem .75rem; border-radius:.75rem}
+
+    .cards{display:grid; grid-template-columns:repeat(12,1fr); gap:1rem}
+    .card{grid-column:span 4; border:1px solid #e5e7eb; border-radius:1rem; padding:1rem; background:#fff}
+    @media (max-width: 900px){ .card{grid-column:span 12} }
+    .card h3{margin:.25rem 0 .5rem}
+
+    .band{background:var(--sand); border-top:1px solid #e5e7eb; border-bottom:1px solid #e5e7eb}
+    h2{font-size: clamp(1.4rem, 2.8vw, 2.1rem); margin:0 0 1rem}
+    .muted{color:var(--muted)}
+
+    /* Program timeline */
+    .timeline{border-left:3px solid var(--green); padding-left:1rem}
+    .slot{margin:1rem 0}
+    .slot time{font-weight:700}
+
+    /* Tour list */
+    .tour{display:grid; grid-template-columns:repeat(12,1fr); gap:1rem}
+    .tour .item{grid-column:span 6; border:1px solid #e5e7eb; border-radius:1rem; padding:1rem}
+    @media (max-width:900px){ .tour .item{grid-column:span 12} }
+
+    /* Sponsors */
+    .tiers{display:grid; grid-template-columns:repeat(12,1fr); gap:1rem}
+    .tier{grid-column:span 4; border:2px solid #e5e7eb; border-radius:1rem; padding:1rem}
+    .tier h3{margin-top:0}
+    .tier ul{margin:.5rem 0 0; padding-left:1.1rem}
+    .tier .price{font-weight:800; font-size:1.25rem}
+    .tier.gold{border-color:#d4af37}
+    .logos{display:flex; flex-wrap:wrap; gap:1rem; align-items:center}
+    .logo{height:42px; width:auto; background:#fff; border:1px dashed #d1d5db; border-radius:.5rem; padding:.5rem}
+
+    /* Practical info */
+    details{border:1px solid #e5e7eb; border-radius:.75rem; padding:.75rem 1rem; background:#fff}
+    details+details{margin-top:.75rem}
+    summary{cursor:pointer; font-weight:700}
+
+    /* Footer */
+    footer{padding:2.5rem 0; border-top:1px solid #e5e7eb; color:#374151}
+    .small{font-size:.9rem}
+
+    /* Utilities */
+    .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:1rem}
+    .span6{grid-column:span 6}
+    .span5{grid-column:span 5}
+    .span7{grid-column:span 7}
+    @media (max-width:900px){ .span6,.span5,.span7{grid-column:span 12} }
+    .pill{display:inline-block; padding:.2rem .6rem; border-radius:999px; background:#eef2f7; font-size:.8rem}
+    .center{text-align:center}
+  </style>
+</head>
+<body>
+  <a class="pill" href="#main" style="position:absolute;left:-999px;top:auto">Skip to content</a>
+  <header class="topbar" role="banner">
+    <div class="container nav" aria-label="Primary">
+      <div class="brand"><span class="dot" aria-hidden="true"></span> INTER 2026</div>
+      <nav class="links" aria-label="In‑page">
+        <a href="#about">About</a>
+        <a href="#program">Program</a>
+        <a href="#tour">Technical Tour</a>
+        <a href="#venue">Venue & Travel</a>
+        <a href="#registration">Registration</a>
+        <a href="#sponsors">Sponsors</a>
+        <a href="#practical">Practical Info</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-btn" aria-expanded="false" aria-controls="mobileNav" id="menuBtn">Menu</button>
+    </div>
+    <div class="mobile" id="mobileNav">
+      <a href="#about" onclick="toggleMenu(false)">About</a>
+      <a href="#program" onclick="toggleMenu(false)">Program</a>
+      <a href="#tour" onclick="toggleMenu(false)">Technical Tour</a>
+      <a href="#venue" onclick="toggleMenu(false)">Venue & Travel</a>
+      <a href="#registration" onclick="toggleMenu(false)">Registration</a>
+      <a href="#sponsors" onclick="toggleMenu(false)">Sponsors</a>
+      <a href="#practical" onclick="toggleMenu(false)">Practical Info</a>
+      <a href="#contact" onclick="toggleMenu(false)">Contact</a>
+      <a class="cta" href="#registration" onclick="toggleMenu(false)">Register</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="home" aria-label="Hero">
+      <div class="container">
+        <div class="kicker">International Network on Timber Engineering Research</div>
+        <h1>INTER 2026 — Ås, Norway</h1>
+        <p class="sub">Hosted by NMBU at Campus Ås, <strong>24–27 August 2026</strong>. The 2026 edition focuses on <em>Standardization, Innovation & Sustainability</em> in timber structures. Join leading researchers and practitioners for four days of sessions, posters and a curated technical tour.</p>
+        <div class="meta" aria-label="Event meta">
+          <span>📍 Campus Ås (NMBU)</span>
+          <span>🗓️ 24–27 Aug 2026</span>
+          <span class="pill">In‑person event</span>
+        </div>
+        <p>
+          <a class="cta" href="#registration" aria-label="Go to Registration">Register</a>
+          &nbsp; <a href="#program" aria-label="Skip to Program">See program</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-h2">
+      <div class="container grid">
+        <div class="span7">
+          <h2 id="about-h2">About INTER</h2>
+          <p><strong>INTER</strong> is the annual meeting of the International Network on Timber Engineering Research. Since 1975 it has connected academics, engineers and industry to share results and shape design rules. The 2026 meeting in Ås emphasizes <em>standardization</em> and pathways from research to practice.</p>
+          <div class="cards">
+            <div class="card"><h3>Focus 2026</h3><p>Design standards, connections, stability & bracing, fire, durability, circularity.</p></div>
+            <div class="card"><h3>Audience</h3><p>Researchers, PhD students, consulting engineers, producers and code writers.</p></div>
+            <div class="card"><h3>Format</h3><p>Single‑track sessions, posters, and a full‑day technical tour.</p></div>
+          </div>
+        </div>
+        <div class="span5">
+          <h3>Organizing committee</h3>
+          <ul>
+            <li>Roberto Tomasi (NMBU) — Local Chair</li>
+            <li>[Add names/affiliations]</li>
+          </ul>
+          <h3 style="margin-top:1rem">Key dates</h3>
+          <ul>
+            <li>Registration opens: <em>[TBA]</em></li>
+            <li>Abstract/note deadline: <em>[TBA]</em></li>
+            <li>Final program: <em>[TBA]</em></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAM -->
+    <section id="program" class="band" aria-labelledby="program-h2">
+      <div class="container">
+        <h2 id="program-h2">Program overview</h2>
+        <div class="grid">
+          <div class="span6">
+            <h3>Mon 24 Aug</h3>
+            <div class="timeline">
+              <div class="slot"><time>09:00</time> Registration & coffee</div>
+              <div class="slot"><time>10:00</time> Opening & keynote</div>
+              <div class="slot"><time>13:00</time> Sessions</div>
+              <div class="slot"><time>18:30</time> Welcome reception</div>
+            </div>
+            <h3>Tue 25 Aug</h3>
+            <div class="timeline">
+              <div class="slot"><time>09:00</time> Sessions</div>
+              <div class="slot"><time>16:30</time> Posters</div>
+              <div class="slot"><time>19:30</time> Conference dinner</div>
+            </div>
+          </div>
+          <div class="span6">
+            <h3>Wed 26 Aug</h3>
+            <div class="timeline">
+              <div class="slot"><time>08:00</time> Technical tour (all day)</div>
+            </div>
+            <h3>Thu 27 Aug</h3>
+            <div class="timeline">
+              <div class="slot"><time>09:00</time> Sessions</div>
+              <div class="slot"><time>15:30</time> Closing & next host</div>
+            </div>
+            <p class="muted">A detailed PDF schedule and book of abstracts will be published closer to the event.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL TOUR -->
+    <section id="tour" aria-labelledby="tour-h2">
+      <div class="container">
+        <h2 id="tour-h2">Technical tour</h2>
+        <p>The Wednesday tour visits selected manufacturers and timber landmarks within driving distance of Ås. Two buses will operate in parallel (≈100 participants).</p>
+        <div class="tour">
+          <div class="item"><h3>Splitkon (CLT & glulam)</h3><p>Factory visit and QA/production briefing.</p></div>
+          <div class="item"><h3>Moelven</h3><p>Glulam production & iconic projects.</p></div>
+          <div class="item"><h3>Stave church</h3><p>Guided visit to a historic timber structure.</p></div>
+          <div class="item"><h3>Contemporary timber</h3><p>Stop at a recent emblematic building.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VENUE & TRAVEL -->
+    <section id="venue" class="band" aria-labelledby="venue-h2">
+      <div class="container grid">
+        <div class="span6">
+          <h2 id="venue-h2">Venue & Travel</h2>
+          <p><strong>Campus Ås (NMBU)</strong> is 30–35 minutes south of Oslo by train. From Oslo Airport OSL, take the airport train to Oslo S and change to Vy to Ås.</p>
+          <ul>
+            <li>Nearest stations: <em>Ås</em> (Vy) • <em>Ski</em> (regional hub)</li>
+            <li>Local bus: Ruter line 510 connects Ski ↔ Ås</li>
+            <li>Hotels: Thon Hotel Ski; options in Oslo (30–40 min)</li>
+            <li>On‑campus guest rooms: SiÅs (limited)</li>
+          </ul>
+        </div>
+        <div class="span6">
+          <div style="aspect-ratio:16/9; background:#ddd; border-radius:1rem; overflow:hidden">
+            <!-- Replace the src with your campus map or Google Maps embed -->
+            <iframe title="Map to NMBU, Ås" width="100%" height="100%" style="border:0" loading="lazy" allowfullscreen 
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=NMBU%20%C3%85s&output=embed"></iframe>
+          </div>
+          <p class="muted small">Tip: add a custom Google Map with all key locations (station, venue, dinner, tour stops).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTRATION -->
+    <section id="registration" aria-labelledby="reg-h2">
+      <div class="container">
+        <h2 id="reg-h2">Registration</h2>
+        <p>Registration will be handled via <strong>LetsReg</strong>. Fees and deadlines will appear here once finalized.</p>
+        <div class="grid">
+          <div class="span6">
+            <h3>Fees (tentative)</h3>
+            <ul>
+              <li>Regular: [NOK]</li>
+              <li>Student: [NOK]</li>
+              <li>Accompanying person: [NOK]</li>
+            </ul>
+          </div>
+          <div class="span6">
+            <h3>What’s included</h3>
+            <ul>
+              <li>Access to all sessions and posters</li>
+              <li>Coffee breaks & lunches</li>
+              <li>Technical tour</li>
+              <li>Conference dinner</li>
+            </ul>
+          </div>
+        </div>
+        <p>
+          <a class="cta" href="https://letsreg.com" target="_blank" rel="noopener">Go to registration</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- SPONSORS -->
+    <section id="sponsors" class="band" aria-labelledby="sponsors-h2">
+      <div class="container">
+        <h2 id="sponsors-h2">Sponsors</h2>
+        <p>We gratefully acknowledge the support of our partners. Interested in sponsoring INTER 2026? See the packages below and contact us.</p>
+        <div class="tiers">
+          <div class="tier" aria-label="Bronze tier">
+            <h3>Bronze</h3>
+            <div class="price">10,000 NOK</div>
+            <ul>
+              <li>Logo on website, program & slides</li>
+              <li>Leaflets in conference bag</li>
+              <li>Roll‑up banner in conference area</li>
+              <li>1 free registration</li>
+            </ul>
+          </div>
+          <div class="tier" aria-label="Silver tier">
+            <h3>Silver</h3>
+            <div class="price">30,000 NOK</div>
+            <ul>
+              <li>All Bronze benefits (preferred placement)</li>
+              <li>Exhibition stand (table/booth)</li>
+              <li>Highlight mention at opening & closing</li>
+              <li>1 free registration</li>
+            </ul>
+          </div>
+          <div class="tier gold" aria-label="Gold tier">
+            <h3>Gold</h3>
+            <div class="price">50,000 NOK</div>
+            <ul>
+              <li>All Silver benefits (premium placement)</li>
+              <li>Short technical presentation (30 min)</li>
+              <li>Recognition as sponsor of a social/catering event</li>
+              <li>Premium visibility on all materials</li>
+              <li>2 free registrations</li>
+            </ul>
+          </div>
+        </div>
+        <h3 style="margin-top:2rem">Confirmed sponsors</h3>
+        <div class="logos" aria-label="Sponsor logos">
+          <img class="logo" alt="Sponsor placeholder" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='42'%3E%3Crect width='100%25' height='100%25' fill='%23ffffff'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='14' fill='%23999'%3EYour Logo%3C/text%3E%3C/svg%3E" />
+          <!-- Duplicate the <img> for each sponsor -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICAL INFO -->
+    <section id="practical" aria-labelledby="practical-h2">
+      <div class="container">
+        <h2 id="practical-h2">Practical information</h2>
+        <div class="grid">
+          <div class="span6">
+            <details>
+              <summary>Weather & clothing</summary>
+              <p>Late August in Eastern Norway is mild (15–22 °C). Bring a light jacket and comfortable shoes.</p>
+            </details>
+            <details>
+              <summary>Electricity & plugs</summary>
+              <p>230 V • 50 Hz • Type C/F (Schuko).</p>
+            </details>
+            <details>
+              <summary>Language & currency</summary>
+              <p>English widely spoken • Currency: NOK • Cards accepted everywhere.</p>
+            </details>
+          </div>
+          <div class="span6">
+            <details>
+              <summary>Getting around</summary>
+              <p>Vy trains connect Ås and Oslo; Ruter 510 serves the campus area. Taxis and e‑scooters are available.</p>
+            </details>
+            <details>
+              <summary>Visa letters & invoices</summary>
+              <p>Contact the organizers after registration for invitation letters or invoice copies.</p>
+            </details>
+            <details>
+              <summary>Accessibility</summary>
+              <p>Venues have step‑free access. Contact us for specific assistance.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="band" aria-labelledby="contact-h2">
+      <div class="container grid">
+        <div class="span7">
+          <h2 id="contact-h2">Contact</h2>
+          <p>General inquiries: <a href="mailto:inter2026@nmbu.no">inter2026@nmbu.no</a></p>
+          <ul>
+            <li>Scientific program: [name] – [email]</li>
+            <li>Registration: [name] – [email]</li>
+            <li>Sponsorship: [name] – [email]</li>
+            <li>Accommodation & travel: [name] – [email]</li>
+          </ul>
+        </div>
+        <div class="span5">
+          <h3>Newsletter</h3>
+          <p class="muted">Add your email to receive updates (GDPR‑compliant form via your provider).</p>
+          <form onsubmit="event.preventDefault(); alert('Thanks! (connect to your provider)')" aria-label="Subscribe form">
+            <label for="email" class="small">Email</label><br />
+            <input id="email" type="email" required placeholder="your@email" style="width:100%;padding:.6rem;border:1px solid #d1d5db;border-radius:.5rem" />
+            <div style="margin-top:.6rem">
+              <button class="cta" type="submit">Subscribe</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="grid">
+        <div class="span7">
+          <strong>INTER 2026</strong> • International Network on Timber Engineering Research — Hosted by NMBU, Ås
+          <div class="small muted">© 2026 INTER • All rights reserved • <a href="#home">Back to top ↑</a></div>
+        </div>
+        <div class="span5 small">
+          <div>Organizers: NMBU • Partners: [add logos]</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('menuBtn');
+    const mobile = document.getElementById('mobileNav');
+    function toggleMenu(force){
+      const open = typeof force === 'boolean' ? force : !mobile.classList.contains('open');
+      mobile.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    }
+    btn?.addEventListener('click', ()=> toggleMenu());
+    // Close menu on hash change
+    window.addEventListener('hashchange', ()=> toggleMenu(false));
+  </script>
+</body>
+</html>
